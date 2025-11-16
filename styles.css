@@ -1,0 +1,527 @@
+/* ==================== 全局样式 ==================== */
+:root {
+    /* 色彩规范 */
+    --color-background: #F7F7F7;
+    --color-surface: #FFFFFF;
+    --color-primary-text: #2C3E50;
+    --color-secondary-text: #7F8C8D;
+    --color-border: #EEEEEE;
+    --color-accent: #34495E;
+    
+    /* 间距规范 (8dp grid) */
+    --spacing-xs: 8px;
+    --spacing-sm: 12px;
+    --spacing-md: 16px;
+    --spacing-lg: 20px;
+    --spacing-xl: 24px;
+    --spacing-2xl: 32px;
+    
+    /* 圆角 */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    
+    /* 阴影 */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-primary-text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==================== 顶部导航 ==================== */
+.header {
+    background-color: var(--color-surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+.header-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.site-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #D97757;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/* ==================== 主要内容区 ==================== */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* ==================== 分类标签 ==================== */
+.tabs-container {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0 var(--spacing-md);
+    gap: var(--spacing-xl);
+}
+
+.tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    background: none;
+    border: none;
+    padding: var(--spacing-md) 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-secondary-text);
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+    transition: color 0.2s;
+}
+
+.tab:hover {
+    color: var(--color-primary-text);
+}
+
+.tab.active {
+    color: var(--color-primary-text);
+}
+
+.tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--color-accent);
+    border-radius: 3px 3px 0 0;
+}
+
+/* ==================== 饮品列表 ==================== */
+.drinks-container {
+    padding: var(--spacing-md);
+}
+
+.section {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-primary-text);
+    margin-bottom: var(--spacing-md);
+}
+
+.drinks-grid {
+    display: grid;
+    gap: var(--spacing-xl);
+}
+
+/* 移动端布局 - 列表式卡片 */
+.drink-card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.drink-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.drink-card:active {
+    transform: translateY(0);
+}
+
+.drink-image {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    object-position: center center;
+    flex-shrink: 0;
+}
+
+.drink-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.drink-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.drink-subtitle {
+    font-size: 14px;
+    color: var(--color-secondary-text);
+    font-weight: normal;
+}
+
+.drink-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-primary-text);
+    line-height: 1.3;
+}
+
+/* 已移除：价格、徽章和添加按钮 */
+
+/* ==================== 详情弹窗 ==================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    align-items: flex-end;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal {
+    background-color: var(--color-surface);
+    width: 100%;
+    max-height: 90vh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.modal-close {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.2s;
+}
+
+.modal-close:hover {
+    transform: scale(1.1);
+}
+
+.modal-close svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-primary-text);
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-image-container {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    background-color: var(--color-background);
+    transition: none; /* 禁用容器过渡动画 */
+}
+
+.modal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transition: none; /* 禁用图片过渡动画 */
+}
+
+.modal-info {
+    padding: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl); /* 去掉底部额外的padding */
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--color-primary-text);
+    margin-bottom: var(--spacing-xs);
+}
+
+.modal-subtitle {
+    font-size: 14px;
+    color: var(--color-secondary-text);
+    margin-bottom: var(--spacing-md);
+}
+
+.temp-tabs {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-md) 0;
+    padding: 4px;
+    background-color: var(--color-background);
+    border-radius: var(--radius-sm);
+}
+
+.temp-tab {
+    flex: 1;
+    padding: var(--spacing-sm);
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-secondary-text);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+}
+
+.temp-tab.active {
+    background-color: var(--color-surface);
+    color: var(--color-primary-text);
+    box-shadow: var(--shadow-sm);
+}
+
+.modal-description {
+    font-size: 16px;
+    color: var(--color-primary-text);
+    line-height: 1.6;
+    margin-bottom: var(--spacing-xl);
+}
+
+.recipe-section {
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--color-border);
+}
+
+.recipe-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-primary-text);
+    margin-bottom: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.recipe-title:first-child {
+    margin-top: 0;
+}
+
+.recipe-list {
+    list-style: none;
+    display: grid;
+    gap: var(--spacing-sm);
+}
+
+.recipe-list li {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--color-background);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    color: var(--color-primary-text);
+}
+
+.recipe-steps {
+    list-style: none;
+    counter-reset: step-counter;
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+.recipe-steps li {
+    counter-increment: step-counter;
+    position: relative;
+    padding-left: var(--spacing-2xl);
+    font-size: 15px;
+    color: var(--color-primary-text);
+    line-height: 1.6;
+}
+
+.recipe-steps li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 24px;
+    height: 24px;
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.modal-footer {
+    display: none; /* 隐藏底部价格和按钮 */
+}
+
+.modal-price {
+    display: none; /* 隐藏价格 */
+}
+
+.btn-primary {
+    display: none; /* 隐藏按钮 */
+}
+
+/* ==================== 底部导航 (已移除) ==================== */
+
+/* ==================== 响应式设计 (PC端) ==================== */
+@media (min-width: 768px) {
+    .header-content {
+        padding: var(--spacing-lg) var(--spacing-xl);
+    }
+    
+    /* PC端 - 网格式卡片 */
+    .drinks-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .drink-card {
+        flex-direction: column;
+        padding: 0;
+        overflow: hidden;
+    }
+    
+    .drink-image {
+        width: 100%;
+        height: 200px;
+        border-radius: 0;
+        object-position: center center;
+    }
+    
+    .drink-info {
+        padding: var(--spacing-lg);
+    }
+    
+    /* PC端弹窗 - 居中显示 */
+    .modal-overlay.active {
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .modal {
+        max-width: 800px;
+        max-height: 85vh;
+        border-radius: var(--radius-lg);
+        animation: zoomIn 0.3s ease;
+    }
+    
+    @keyframes zoomIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+    
+    .modal-content {
+        flex-direction: row;
+    }
+    
+    .modal-image-container {
+        width: 50%;
+        height: auto;
+        min-height: 500px;
+    }
+    
+    .modal-info {
+        width: 50%;
+        overflow-y: auto;
+        padding: var(--spacing-xl);
+    }
+    
+    .modal-footer {
+        display: none; /* PC端也隐藏 */
+    }
+}
+
+@media (min-width: 1024px) {
+    .drinks-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ==================== 加载动画 ==================== */
+.loading {
+    text-align: center;
+    padding: var(--spacing-2xl);
+    color: var(--color-secondary-text);
+}
+
+/* ==================== 空状态 ==================== */
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-2xl) var(--spacing-md);
+    color: var(--color-secondary-text);
+}
+
+.empty-state svg {
+    width: 80px;
+    height: 80px;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.3;
+}
+
+.empty-state p {
+    font-size: 16px;
+}
+

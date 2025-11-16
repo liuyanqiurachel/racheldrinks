@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="精选饮品配方手册，分享咖啡与特调饮品的制作秘籍">
+    <title>饮品配方手册</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="site-title">秋子手作</h1>
+        </div>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main class="main-content">
+        <!-- 分类标签 -->
+        <nav class="tabs-container">
+            <div class="tabs" id="categoryTabs">
+                <!-- 动态生成 -->
+            </div>
+        </nav>
+
+        <!-- 饮品列表 -->
+        <div class="drinks-container" id="drinksContainer">
+            <!-- 动态生成 -->
+        </div>
+    </main>
+
+    <!-- 详情弹窗 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="drinkModal">
+            <button class="modal-close" id="modalClose" aria-label="关闭">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+            </button>
+            
+            <div class="modal-content">
+                <div class="modal-image-container">
+                    <img id="modalImage" src="" alt="" class="modal-image">
+                </div>
+                
+                <div class="modal-info">
+                    <h2 id="modalTitle" class="modal-title"></h2>
+                    <p id="modalSubtitle" class="modal-subtitle"></p>
+                    
+                    <!-- 冰/热切换 -->
+                    <div class="temp-tabs" id="tempTabs" style="display: none;">
+                        <button class="temp-tab active" data-temp="hot">热饮</button>
+                        <button class="temp-tab" data-temp="iced">冰饮</button>
+                    </div>
+                    
+                    <p id="modalDescription" class="modal-description"></p>
+                    
+                    <!-- 配方信息 -->
+                    <div class="recipe-section" id="recipeSection">
+                        <h3 class="recipe-title">配方原料</h3>
+                        <ul id="recipeIngredients" class="recipe-list"></ul>
+                        
+                        <h3 class="recipe-title">制作步骤</h3>
+                        <ol id="recipeSteps" class="recipe-steps"></ol>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <span id="modalPrice" class="modal-price"></span>
+                        <button class="btn-primary" id="viewRecipeBtn">查看完整配方</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
